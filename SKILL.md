@@ -65,6 +65,7 @@ docs/oa/                     # 模式 D：embedding 配置模板种子（运行�
 - **交底书**：专利挖掘、交底书、查新、实用新型、外观设计等；`/patent-disclosure-skill`、`/交底书`。
 - **通俗解读**：读专利、公开号 / PDF 且目标为理解；`/patent-read`、`/读专利`。
 - **交底书迭代**：已有交底上补材料/纠错 → `disclosure/iteration_context.md` → `merger` / `correction_handler`；另存时间戳稿。
+- **结构 CAD、维修约束或本人提交交接**：先读 **`references/filing_ready_iteration_delivery.md` §10**。把同版权项、装配与拆卸路径、约束交接、按证据收口和文件出包一并纳入。
 - **完整申报包深化**：用户要求从候选评分切换为可交代理师复核的完整包、同步深化项目方案与申请文件、制作领导/事务所可直接转发的目录，或要求蒸馏既有交付经验 → `disclosure/iteration_context.md` → **`references/filing_ready_iteration_delivery.md`** → `merger.md` → `disclosure_self_check.md §8.6`。组合创造性风险须披露，但不得自动代替文件申报判断。
 - **技能进化旁路**：技能进化、政策/审查动向嗅探、政策雷达、审查政策更新、自进化、`/patent-evolve`、`/技能进化` → **仅此时**进入模式 C。
 - **审查答复 / 案例入库**：审查意见、意见陈述、OA、补正通知书、案例入库、`/oa`、`/审查答复` → **仅此时**进入模式 D。

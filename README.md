@@ -124,6 +124,8 @@
 </tbody>
 </table>
 
+**结构 CAD 与申报交接**　[工作流宪法、CAD 规则库与执行提示词](references/filing_ready_iteration_delivery.md#10-结构-cad-到本人申报的工作流宪法-v2)。
+
 怎么开口：自然语言即可（专利挖掘、交底书、查新等），或 `/交底书`、`/patent-disclosure-skill`；尽量带上**项目路径或技术主题**，并点明类型（未指定默认**发明**）。
 
 | 类型 | 典型场景 | 触发示例 |
