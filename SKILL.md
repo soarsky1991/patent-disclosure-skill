@@ -1,7 +1,7 @@
 ---
 name: patent-disclosure-skill
 description: "中国专利技能：专利点挖掘与交底书（发明/实用/外观）编写，通俗解读专利，嗅探政策动向，辅助审查答复。| China patents skill: mine patent points and draft disclosures (invention / utility model / design), plain-language reading, policy sniffing, assisted office-action response."
-version: "3.6.0"
+version: "3.7.0"
 user-invocable: true
 argument-hint: "[可选：项目路径 / 专利号或 PDF / 政策动向嗅探或技能进化 / 审查答复或案例入库]"
 allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
@@ -68,6 +68,7 @@ docs/oa/                     # 模式 D：embedding 配置模板种子（运行�
 - **结构 CAD、维修约束或本人提交交接**：先读 **`references/filing_ready_iteration_delivery.md` §10**。把同版权项、装配与拆卸路径、约束交接、按证据收口和文件出包一并纳入。
 - **并行结构专利任务**：见 `references/structural_patent_task_matrix.md`，按案号和证据路线派单。
 - **千问办公交 Codex 复核、更新交接包或送事务所**：使用 **`references/filing_ready_iteration_delivery.md` §11**，按实际复核回执与五项送审门签发。
+- **录入企业内部提案系统并推进到已提交**：冻结包已签发、需逐件查重 → 浏览器填表 → 传附件 → 提交 → 详情页回读 → 回填台账 → **`references/proposal_system_upload.md`**。含脱敏字段必须真实键入、下拉按 label 反查 value、附件白名单门禁、弹窗串字段与遮罩命中测试等硬门。
 - **完整申报包深化**：用户要求从候选评分切换为可交代理师复核的完整包、同步深化项目方案与申请文件、制作领导/事务所可直接转发的目录，或要求蒸馏既有交付经验 → `disclosure/iteration_context.md` → **`references/filing_ready_iteration_delivery.md`** → `merger.md` → `disclosure_self_check.md §8.6`。组合创造性风险须披露，但不得自动代替文件申报判断。
 - **技能进化旁路**：技能进化、政策/审查动向嗅探、政策雷达、审查政策更新、自进化、`/patent-evolve`、`/技能进化` → **仅此时**进入模式 C。
 - **审查答复 / 案例入库**：审查意见、意见陈述、OA、补正通知书、案例入库、`/oa`、`/审查答复` → **仅此时**进入模式 D。
@@ -89,6 +90,7 @@ docs/oa/                     # 模式 D：embedding 配置模板种子（运行�
 | 解读取 PDF / 入库 | `tools/patent_reader/extract/fetch_patent_pdf.py`；`…/vault/write_patent_obsidian_note.py` 等（见 `tools/patent_reader/README.md`） |
 | 政策/审查动向嗅探 | **`Read`** `evolution/intake.md` → `research.md`（WebSearch + 官网抓取）→ `emit_backlog.md`；确认后 `apply_after_confirm.md` |
 | 审查答复 / 案例库 | **`Read`** `oa/intake.md`；PDF 用 `oa/pdf_text.py` / `search_cases.py --pdf` / `ingest_case.py --pdf`；入库 `oa/ingest_case.md`；答复 `oa/respond_office_action.md`；配置 `oa/config.py` |
+| 企业内部提案系统录入 | **`Read`** `references/proposal_system_upload.md`；浏览器连接器执行，取值层留在项目本地台账、不入技能仓库 |
 
 ---
 
@@ -110,6 +112,7 @@ docs/oa/                     # 模式 D：embedding 配置模板种子（运行�
 | Step 8 | `prompts/disclosure/disclosure_self_check.md` | 内部自检（含 §8.4 / §8.5） |
 | 迭代 | `disclosure/iteration_context.md` / `merger.md` / `correction_handler.md` | 另存 |
 | 完整申报包深化 | `references/filing_ready_iteration_delivery.md` | 双门模型、五项申报硬门、证据追溯、五类差异、`MERGE_TAG`、文件生产与收件人目录 |
+| 提案系统录入与提交 | `references/proposal_system_upload.md` | 查重、共用字段取自模型、附件白名单与格式转换、脱敏字段真实键入、遮罩与命中测试、提交判据、回读回填 |
 
 ### 专利通俗解读
 
@@ -231,4 +234,11 @@ docs/oa/                     # 模式 D：embedding 配置模板种子（运行�
 □ 完整申报包已区分“发明探索门”与“文件申报门”；五项硬门逐项通过或明确阻断，I4/I5组合风险进入代理师风险说明而非被隐匿
 □ 正式包增量已有唯一 MERGE_TAG，已查重并登记在迭代记录/差异清单/版本摘要；法定正文不含该内部tag
 □ 收件人目录不含脚本、缓存、淘汰路线或内部评审稿；DOCX/PDF已做OOXML、中文可见文字、图号、分页和逐页渲染检查
+□ 提案系统录入：已逐件查重；共用字段取自历史提案模型而非目视；申请类型已脱离默认「发明」
+□ 提案系统录入：附件先读白名单，`.md`/`.svg` 转换件放临时目录且不动冻结原件，上传后回读服务端附件ID
+□ 提案系统录入：脱敏字段走真实键入（回执含 trusted beforeinput/input），键入前清遮罩→归零表格横向滚动→命中测试→反查行归属
+□ 提案系统录入：下拉按 label 反查 option.value（禁按下标）；级联逐节点核对值类型；写入覆盖全部表格实例并回读
+□ 提案系统录入：人员字段确定前回溯 prop 归属、确定后轮询弹窗 display 变 none；一次填完直接提交，不中途重开草稿
+□ 提案系统录入：提交以「确认弹窗→确定→URL 跳详情页」判定，残留报错节点不作被拦依据；提交后从详情页逐件回读
+□ 提案系统录入：已回填索引表与跟踪表（编号/状态/日期/附件名），两表机检确认不含证件号与手机号；仓库侧只留方法层，取值层不入公共仓
 ```
